@@ -1,135 +1,195 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11101d"><meta name="description" content="IP Info — Network intelligence dashboard">
-<title>IP INFO — Network Intelligence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<meta name="description" content="IP Info - اطلاعات دقیق IP و شبکه">
+<title>IP INFO | Network Details</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#100f1b;--panel:#1b1929;--panel2:#242137;--ink:#f7f4ff;--muted:#a9a4bd;--line:#ffffff17;--pink:#ff4fa3;--cyan:#4de6e1;--lime:#c8ff59;--violet:#9d7bff;--orange:#ffad5c;--radius:25px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif;overflow-x:hidden;background-image:radial-gradient(ellipse at 10% 0%,#6e35a82c,transparent 36%),radial-gradient(ellipse at 90% 15%,#007d8524,transparent 32%),linear-gradient(135deg,#100f1b,#151326 55%,#11101d)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
-button{font:inherit;cursor:pointer;border:0;color:inherit}.wrap{max-width:1500px;margin:auto;padding:26px clamp(14px,3vw,42px) 55px;position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--violet) 55%,var(--cyan));display:grid;place-items:center;box-shadow:0 8px 35px #b34eff55;font:900 23px 'Space Grotesk';color:#151120}.brandname{font:700 19px 'Space Grotesk';letter-spacing:1.5px}.brandname small{display:block;color:var(--muted);font:500 10px 'Space Grotesk';letter-spacing:3px;margin-top:3px}.topright{display:flex;align-items:center;gap:10px}.live{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #c8ff5944;border-radius:99px;background:#c8ff5910;color:var(--lime);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}.btn{padding:11px 16px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}.btn.primary{background:linear-gradient(110deg,var(--pink),#9c69ff);color:white;box-shadow:0 8px 25px #b84d9b40}
-.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;margin-bottom:18px}.hero-main{min-height:230px;border-radius:30px;padding:clamp(22px,4vw,42px);position:relative;overflow:hidden;background:linear-gradient(115deg,#3b2056 0%,#252048 52%,#12454d 100%);border:1px solid #ffffff22;box-shadow:0 22px 65px #0003}.hero-main:after{content:"IP";position:absolute;left:2%;bottom:-47px;font:900 clamp(150px,22vw,280px)/1 'Space Grotesk';color:#ffffff0b;letter-spacing:-20px;pointer-events:none}.eyebrow{font:700 10px 'Space Grotesk';letter-spacing:3px;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,48px);line-height:1.2;margin:13px 0 10px;font-weight:900}.hero p{color:#d2cce7;font-size:13px;margin:0 0 24px}.ipline{display:flex;align-items:center;gap:13px;flex-wrap:wrap;position:relative;z-index:1}.ipvalue{font:700 clamp(25px,4vw,40px) 'Space Grotesk';direction:ltr;letter-spacing:1px}.copy{background:#ffffff1a;border:1px solid #ffffff2a;border-radius:11px;padding:9px 12px;font-size:11px}.hero-side{border-radius:30px;background:linear-gradient(145deg,#27213d,#1b1a2a);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.hero-side:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ff4fa322;filter:blur(40px);right:-70px;top:-60px}.side-label{color:var(--muted);font-size:12px}.side-big{font:700 44px 'Space Grotesk';color:var(--lime);margin:10px 0 2px}.side-foot{font-size:11px;color:var(--muted)}.side-icon{font-size:30px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 13px}.section-head h2{font-size:17px;margin:0;font-weight:900}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.section-tag{font:700 9px 'Space Grotesk';letter-spacing:2px;color:var(--pink)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#211f32,#191827);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0;position:relative;overflow:hidden;box-shadow:0 12px 30px #0002}.card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-55px;top:-62px;background:var(--glow,#9d7bff);opacity:.12;filter:blur(20px);pointer-events:none}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
-.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.cardtitle{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}.ico{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:var(--tint,#9d7bff22);font-size:17px}.mini-tag{font:700 9px 'Space Grotesk';letter-spacing:1px;color:var(--muted);background:#ffffff09;padding:6px 8px;border-radius:8px}
-.metric{font:700 29px 'Space Grotesk';direction:ltr;text-align:right;white-space:nowrap}.metric small{font:500 11px Vazirmatn;color:var(--muted);margin-right:5px}.muted{color:var(--muted);font-size:11px}.bar{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-top:13px}.bar i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .8s}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff0b;font-size:11px}.kv:last-child{border:0}.kv b{font-weight:700;text-align:left;direction:ltr;overflow-wrap:anywhere}.kv span{color:var(--muted)}
-.factor{display:flex;align-items:center;gap:12px;margin:14px 0}.factor .ficon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#ffffff0b;font-size:18px}.factor-info{flex:1;min-width:0}.factor-info b{display:block;font-size:11px}.factor-info small{color:var(--muted);font-size:10px}.factor-val{font:700 14px 'Space Grotesk';direction:ltr}
-.network-badge{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:7px 10px;background:#c8ff5912;color:var(--lime);font-size:10px}.mapbox{height:160px;border-radius:17px;background:linear-gradient(135deg,#1d3440,#252044);position:relative;overflow:hidden;display:grid;place-items:center;margin-top:12px}.mapbox:before,.mapbox:after{content:"";position:absolute;width:130%;height:1px;background:#ffffff18;transform:rotate(-25deg)}.mapbox:after{transform:rotate(25deg)}.mapdot{width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 9px #ff4fa326,0 0 35px var(--pink);z-index:1}.maplabel{position:absolute;bottom:13px;right:14px;font-size:10px;color:#d9d4e8}
-.security-score{display:flex;align-items:center;gap:16px}.ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) 0 82%,#ffffff15 82%);position:relative;flex-shrink:0}.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#201e30}.ring b{position:relative;font:700 23px 'Space Grotesk'}.security-list{flex:1}.security-list div{display:flex;justify-content:space-between;font-size:10px;padding:5px 0;gap:8px}.ok{color:var(--lime)}.unknown{color:var(--orange)}
-.site-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.site-toolbar input{flex:1;min-width:170px;background:#ffffff09;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:white;font:12px Vazirmatn;outline:none}.site-toolbar input:focus{border-color:var(--cyan)}.site-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.site{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #ffffff12;background:#ffffff06;border-radius:14px;min-width:0}.site img{width:27px;height:27px;border-radius:8px;background:#fff;padding:3px;object-fit:contain}.site .sinfo{min-width:0;flex:1}.site b{font:600 11px 'Space Grotesk';display:block;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.site small{font-size:9px;color:var(--muted)}.lat{font:700 11px 'Space Grotesk';direction:ltr}.site-state{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 9px var(--lime)}.site-state.bad{background:var(--pink);box-shadow:0 0 9px var(--pink)}
-.testrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff10}.testrow:last-child{border:0}.testrow b{font-size:11px}.testrow span{font:700 15px 'Space Grotesk';direction:ltr}.test-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.notice{border:1px solid #ffad5c44;background:#ffad5c0d;border-radius:15px;padding:13px 15px;color:#e9d8bd;font-size:10px;line-height:1.9;margin-top:14px}.footer{display:flex;justify-content:space-between;gap:12px;color:#77728d;font:10px 'Space Grotesk';margin-top:32px;flex-wrap:wrap}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#f7f4ff;color:#171421;border-radius:12px;padding:10px 17px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:950px){.hero{grid-template-columns:1fr}.hero-side{min-height:160px}.span3,.span4{grid-column:span 6}.span5,.span7{grid-column:span 6}.site-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.wrap{padding:16px 12px 35px}.top{margin-bottom:17px}.brandmark{width:42px;height:42px}.topright .btn{padding:9px 10px}.hero-main{min-height:210px;padding:23px 19px}.hero-side{min-height:145px}.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.span12{grid-column:span 12}.grid{gap:10px}.card{padding:16px;border-radius:20px}.site-list{grid-template-columns:1fr 1fr}.section-head{margin-top:23px}.metric{font-size:26px}}
-@media(max-width:370px){.site-list{grid-template-columns:1fr}.live{font-size:10px;padding:8px}.brandname{font-size:16px}}
+:root{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--surface2:#f7f8fc;--text:#172033;--muted:#758096;--line:#e7eaf1;--accent:#4263eb;--accent-soft:#edf1ff;--green:#159b69;--green-soft:#e8f7f0;--red:#d94b58;--red-soft:#fff0f1;--amber:#b7791f;--shadow:0 8px 28px #26375a0a;--radius:18px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101522;--surface:#171f2e;--surface2:#1d2738;--text:#edf2fc;--muted:#9ba8bd;--line:#2a3548;--accent:#8ba4ff;--accent-soft:#263354;--green:#55d6a0;--green-soft:#19382f;--red:#ff7884;--red-soft:#3c242c;--amber:#f0bd67;--shadow:0 8px 28px #0002}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;transition:background .2s,color .2s}.app{max-width:980px;margin:auto;padding:22px 18px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:var(--accent);color:white;display:grid;place-items:center;font:700 19px 'Space Grotesk';box-shadow:0 5px 16px #4263eb30}.brand strong{font:700 18px 'Space Grotesk';letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:1px}.actions{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:10px 13px;font:600 12px Vazirmatn;cursor:pointer}.iconbtn{width:42px;height:42px;font-size:17px;padding:0}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:wait}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:15px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:11px;color:var(--muted);font-weight:600}.status{display:inline-flex;align-items:center;gap:7px;border-radius:30px;background:var(--green-soft);color:var(--green);padding:7px 10px;font-size:10px;font-weight:700}.status.offline{background:var(--red-soft);color:var(--red)}.led{width:7px;height:7px;border-radius:50%;background:currentColor}.iprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0 7px}.ip{font:700 clamp(27px,6vw,42px) 'Space Grotesk';direction:ltr;letter-spacing:.2px;overflow-wrap:anywhere}.copy{border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 11px;font:600 11px Vazirmatn;cursor:pointer}.hero-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px}.change{display:none;margin-top:13px;border-radius:12px;background:var(--green-soft);color:var(--green);padding:11px 13px;font-size:11px}.change.show{display:block}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}.summary-item{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.summary-item span{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}.summary-item b{display:block;font-size:13px;overflow-wrap:anywhere}.ltr{direction:ltr;text-align:right;font-family:'Space Grotesk',sans-serif}
+.group-title{font-size:14px;font-weight:800;margin:22px 2px 10px}.group-title small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}.panel summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;user-select:none}.panel summary::-webkit-details-marker{display:none}.panel summary:after{content:'⌄';margin-right:auto;color:var(--muted);font-size:18px;transition:transform .2s}.panel[open] summary:after{transform:rotate(180deg)}.picon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);font-size:17px;flex-shrink:0}.ptitle{font-size:12px;font-weight:800}.psub{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.panel-body{padding:0 16px 16px;border-top:1px solid var(--line)}.subgroup{margin-top:13px}.subhead{font-size:11px;font-weight:800;margin:0 0 5px;color:var(--accent)}.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);min-width:0}.row:last-child{border-bottom:0}.row span{font-size:10px;color:var(--muted);flex-shrink:0}.row b{font-size:11px;font-weight:600;text-align:left;overflow-wrap:anywhere;min-width:0}.value-ltr{direction:ltr;text-align:left;font-family:'Space Grotesk',sans-serif}
+.note{margin-top:12px;padding:11px 12px;background:var(--surface2);border-radius:11px;color:var(--muted);font-size:10px;line-height:1.9}.history{display:flex;flex-direction:column;gap:8px;margin-top:10px}.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;font-size:10px}.history-item b{direction:ltr;font-family:'Space Grotesk'}.empty{color:var(--muted);font-size:10px;padding:10px 0}.footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:11px;font-size:11px;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:620px){.app{padding:15px 12px 35px}.hero{padding:17px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-item:last-child{grid-column:span 2}.rows{grid-template-columns:1fr}.topbar{margin-bottom:15px}.brand strong{font-size:16px}.panel summary{padding:14px}.panel-body{padding:0 14px 14px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
- <div class="brand"><div class="brandmark">IP</div><div class="brandname">IP INFO<small>NETWORK INTELLIGENCE</small></div></div>
- <div class="topright"><div class="live"><i class="dot"></i> LIVE MONITOR</div><button class="btn" id="refresh">↻ بروزرسانی</button></div>
+<main class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">IP</div><div><strong>IP INFO</strong><small>NETWORK INFORMATION</small></div></div>
+ <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="تغییر تم" title="تغییر تم">☾</button><button class="btn primary" id="refreshBtn">↻ بررسی IP</button></div>
 </header>
+
 <section class="hero">
- <div class="hero-main"><div class="eyebrow">YOUR NETWORK IDENTITY</div><h1>شبکه‌ات را<br>از نزدیک بشناس.</h1><p>داشبورد زنده برای بررسی IP، اتصال، سرعت و وضعیت شبکه</p><div class="ipline"><div class="ipvalue" id="publicIp">در حال دریافت…</div><button class="copy" id="copyIp">کپی IP ⧉</button></div></div>
- <div class="hero-side"><div><div class="side-label">NETWORK LATENCY</div><div class="side-big" id="heroPing">--<small style="font:500 13px Vazirmatn"> ms</small></div><div class="side-foot" id="pingState">در انتظار تست اتصال</div></div><div class="side-icon">◉</div></div>
+ <div class="hero-top"><span class="eyebrow">PUBLIC IP ADDRESS</span><span class="status" id="connectionStatus"><i class="led"></i><span>متصل</span></span></div>
+ <div class="iprow"><div class="ip" id="publicIp">در حال بررسی…</div><button class="copy" id="copyIp">کپی</button></div>
+ <div class="hero-foot"><span id="ipProvider">ارائه‌دهنده اطلاعات: —</span><span id="lastChecked">هنوز بررسی نشده</span></div>
+ <div class="change" id="ipChanged"></div>
 </section>
-<div class="section-head"><div><h2>نمای کلی شبکه</h2><p>اطلاعات اتصال فعلی دستگاه و مرورگر</p></div><span class="section-tag">01 / OVERVIEW</span></div>
-<section class="grid">
- <article class="card span3" style="--glow:var(--cyan)"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#4de6e122">🌐</i> Network</div><span class="mini-tag">TYPE</span></div><div class="metric" id="netType">--</div><p class="muted" id="netDetail">نوع اتصال قابل تشخیص نیست</p><div class="bar"><i id="netBar"></i></div></article>
- <article class="card span3" style="--glow:var(--lime)"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#c8ff5922">📶</i> Connection</div><span class="mini-tag">STATUS</span></div><div class="metric" id="connection">Online</div><p class="muted" id="connectionDetail">وضعیت اتصال مرورگر</p><div class="network-badge"><i class="dot"></i> Connected</div></article>
- <article class="card span3" style="--glow:var(--pink)"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#ff4fa322">⚡</i> Download estimate</div><span class="mini-tag">Mbps</span></div><div class="metric" id="downEstimate">--</div><p class="muted">تخمین مرورگر از کیفیت لینک</p><div class="bar"><i id="downBar"></i></div></article>
- <article class="card span3" style="--glow:var(--violet)"><div class="cardhead"><div class="cardtitle"><i class="ico">⏱️</i> RTT estimate</div><span class="mini-tag">MS</span></div><div class="metric" id="rttEstimate">--</div><p class="muted">تاخیر تخمینی گزارش‌شده توسط مرورگر</p><div class="bar"><i id="rttBar"></i></div></article>
- <article class="card span6" style="--glow:var(--cyan)"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#4de6e122">📡</i> WiFi Speed Factors</div><span class="mini-tag">LINK QUALITY</span></div>
-  <div class="factor"><div class="ficon">📥</div><div class="factor-info"><b>Estimated Downlink</b><small>سرعت تخمینی اتصال</small></div><div class="factor-val" id="wifiDown">--</div></div>
-  <div class="factor"><div class="ficon">📡</div><div class="factor-info"><b>Effective Network Type</b><small>کیفیت مؤثر شبکه</small></div><div class="factor-val" id="wifiType">--</div></div>
-  <div class="factor"><div class="ficon">🕒</div><div class="factor-info"><b>Round Trip Time</b><small>تاخیر تخمینی</small></div><div class="factor-val" id="wifiRtt">--</div></div>
-  <p class="muted">قدرت سیگنال Wi‑Fi و فرکانس واقعی از مرورگر قابل خواندن نیست.</p>
- </article>
- <article class="card span6" style="--glow:var(--pink)"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#ff4fa322">📱</i> Cellular Speed Factors</div><span class="mini-tag">MOBILE LINK</span></div>
-  <div class="factor"><div class="ficon">📶</div><div class="factor-info"><b>Cellular Network</b><small>نوع شبکه موبایل در صورت افشا توسط مرورگر</small></div><div class="factor-val" id="cellType">--</div></div>
-  <div class="factor"><div class="ficon">🚀</div><div class="factor-info"><b>Downlink</b><small>سرعت تخمینی</small></div><div class="factor-val" id="cellDown">--</div></div>
-  <div class="factor"><div class="ficon">🔋</div><div class="factor-info"><b>Data Saver</b><small>حالت صرفه‌جویی داده</small></div><div class="factor-val" id="dataSaver">--</div></div>
-  <p class="muted">اپراتور، قدرت آنتن و نسل دقیق شبکه ممکن است توسط سیستم‌عامل مخفی باشد.</p>
- </article>
- <article class="card span4" style="--glow:var(--orange)"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#ffad5c22">🗺️</i> IP 2 Location</div><span class="mini-tag">GEO IP</span></div><div class="metric" style="font:800 21px Vazirmatn" id="location">در حال دریافت…</div><p class="muted" id="region">--</p><div class="mapbox"><div class="mapdot"></div><div class="maplabel" id="coords">IP-based location</div></div></article>
- <article class="card span4" style="--glow:var(--violet)"><div class="cardhead"><div class="cardtitle"><i class="ico">🛡️</i> Security</div><span class="mini-tag">IP CHECK</span></div><div class="security-score"><div class="ring" id="ring"><b id="securityScore">--</b></div><div class="security-list" id="securityList"><div><span>Proxy / VPN</span><b class="unknown">Checking</b></div><div><span>Hosting</span><b class="unknown">Checking</b></div><div><span>Tor</span><b class="unknown">Checking</b></div></div></div><p class="muted" style="margin-top:14px">ارزیابی بر اساس داده عمومی IP؛ تضمین امنیت یا ناشناس‌بودن نیست.</p></article>
- <article class="card span4" style="--glow:var(--lime)"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#c8ff5922">🧾</i> IP Details</div><span class="mini-tag">PUBLIC DATA</span></div><div class="kv"><span>ISP</span><b id="isp">--</b></div><div class="kv"><span>Organization</span><b id="org">--</b></div><div class="kv"><span>ASN</span><b id="asn">--</b></div><div class="kv"><span>Timezone</span><b id="timezone">--</b></div><div class="kv"><span>Postal Code</span><b id="postal">--</b></div></article>
+
+<section class="summary">
+ <div class="summary-item"><span>موقعیت تقریبی</span><b id="summaryLocation">—</b></div>
+ <div class="summary-item"><span>نوع اتصال</span><b id="summaryNetwork">—</b></div>
+ <div class="summary-item"><span>وضعیت اینترنت</span><b id="summaryOnline">—</b></div>
 </section>
-<div class="section-head"><div><h2>Network Latency & Endpoint Monitor</h2><p>بررسی دسترسی به مقصدهای منتخب از همین مرورگر</p></div><span class="section-tag">02 / LATENCY</span></div>
-<section class="grid">
- <article class="card span8"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#4de6e122">🛰️</i> سرویس‌ها و مقصدهای شبکه</div><span class="mini-tag" id="monitorCount">0 TARGETS</span></div><div class="site-toolbar"><input id="siteSearch" placeholder="جستجوی سرویس یا دامنه…"><button class="btn primary" id="runPings">تست مجدد همه</button></div><div class="site-list" id="siteList"></div><div class="notice">این لیست مقصدهای آزمایشی است، نه فهرست اپلیکیشن‌های باز گوشی. مرورگر اجازه مشاهده ترافیک سایر اپ‌ها یا تمام تب‌ها و سایت‌های دستگاه را نمی‌دهد. وضعیت هر مقصد با درخواست سبک به آیکون سایت سنجیده می‌شود.</div></article>
- <article class="card span4"><div class="cardhead"><div class="cardtitle"><i class="ico">📈</i> Latency Summary</div><span class="mini-tag">LIVE</span></div><div class="testrow"><b>Average response</b><span id="avgPing">-- ms</span></div><div class="testrow"><b>Fastest endpoint</b><span id="fastPing">--</span></div><div class="testrow"><b>Slowest endpoint</b><span id="slowPing">--</span></div><div class="testrow"><b>Reachable</b><span id="reachable">-- / --</span></div><p class="muted" style="margin-top:14px">زمان پاسخ شامل DNS، TLS و شرایط لحظه‌ای شبکه است و معادل پینگ ICMP نیست.</p></article>
-</section>
-<div class="section-head"><div><h2>Speed Test Lab</h2><p>تست واقعی دانلود و آپلود با مصرف حجم اینترنت</p></div><span class="section-tag">03 / PERFORMANCE</span></div>
-<section class="grid">
- <article class="card span7"><div class="cardhead"><div class="cardtitle"><i class="ico" style="--tint:#ff4fa322">🚀</i> Internet Speed Test</div><span class="mini-tag">CLOUDFLARE TEST</span></div><div class="grid" style="gap:10px"><div class="card span6" style="background:#ffffff08"><div class="muted">DOWNLOAD</div><div class="metric" id="speedDown">--<small>Mbps</small></div></div><div class="card span6" style="background:#ffffff08"><div class="muted">UPLOAD</div><div class="metric" id="speedUp">--<small>Mbps</small></div></div></div><div class="test-actions"><button class="btn primary" id="speedTest">▶ شروع تست سرعت</button><span class="muted" id="speedStatus">برای شروع کلیک کن</span></div><div class="bar"><i id="speedProgress"></i></div></article>
- <article class="card span5"><div class="cardhead"><div class="cardtitle"><i class="ico">🧠</i> Browser Network API</div><span class="mini-tag">DIAGNOSTICS</span></div><div class="kv"><span>Save Data</span><b id="saveData">--</b></div><div class="kv"><span>Connection Type</span><b id="effectiveType">--</b></div><div class="kv"><span>Max Downlink</span><b id="maxDownlink">--</b></div><div class="kv"><span>Online Status</span><b id="onlineStatus">--</b></div><div class="kv"><span>Browser</span><b id="browserName">--</b></div></article>
-</section>
-<footer class="footer"><span>IP INFO · NETWORK INTELLIGENCE</span><span>Privacy first · No account · No tracking backend</span><span id="updatedAt">Not updated yet</span></footer>
-</div><div class="toast" id="toast"></div>
+
+<h2 class="group-title">اطلاعات شبکه<small>مشخصات اتصال فعلی دستگاه</small></h2>
+<details class="panel" open>
+ <summary><span class="picon">📡</span><span class="ptitle">Network & Connection<span class="psub">نوع شبکه، وضعیت و کیفیت اتصال</span></span></summary>
+ <div class="panel-body">
+  <div class="subgroup"><h3 class="subhead">Connection</h3><div class="rows">
+   <div class="row"><span>وضعیت اتصال</span><b id="connState">—</b></div><div class="row"><span>نوع اتصال</span><b id="connType">—</b></div>
+   <div class="row"><span>نوع مؤثر شبکه</span><b id="effectiveType">—</b></div><div class="row"><span>حالت ذخیره داده</span><b id="saveData">—</b></div>
+  </div></div>
+  <div class="subgroup"><h3 class="subhead">Network Performance</h3><div class="rows">
+   <div class="row"><span>سرعت تخمینی دانلود</span><b class="value-ltr" id="downlink">—</b></div><div class="row"><span>RTT تخمینی</span><b class="value-ltr" id="rtt">—</b></div>
+   <div class="row"><span>نوع شبکه موبایل</span><b id="cellular">—</b></div><div class="row"><span>مرورگر</span><b id="browser">—</b></div>
+  </div></div>
+  <p class="note">این مقادیر را مرورگر گزارش می‌کند و ممکن است روی بعضی گوشی‌ها در دسترس نباشند. قدرت آنتن، SSID، BSSID و سرعت واقعی لینک Wi‑Fi از یک صفحه وب معمولی قابل دریافت مطمئن نیست.</p>
+ </div>
+</details>
+
+<details class="panel" open>
+ <summary><span class="picon">🌍</span><span class="ptitle">IP 2 Location<span class="psub">موقعیت جغرافیایی و مشخصات ارائه‌دهنده اینترنت</span></span></summary>
+ <div class="panel-body">
+  <div class="subgroup"><h3 class="subhead">Location</h3><div class="rows">
+   <div class="row"><span>کشور</span><b id="country">—</b></div><div class="row"><span>کد کشور</span><b class="value-ltr" id="countryCode">—</b></div>
+   <div class="row"><span>منطقه / استان</span><b id="region">—</b></div><div class="row"><span>شهر</span><b id="city">—</b></div>
+   <div class="row"><span>قاره</span><b id="continent">—</b></div><div class="row"><span>کد پستی</span><b id="postal">—</b></div>
+   <div class="row"><span>مختصات</span><b class="value-ltr" id="coordinates">—</b></div><div class="row"><span>منطقه زمانی</span><b class="value-ltr" id="timezone">—</b></div>
+  </div></div>
+  <div class="subgroup"><h3 class="subhead">ISP & Organization</h3><div class="rows">
+   <div class="row"><span>ارائه‌دهنده اینترنت (ISP)</span><b id="isp">—</b></div><div class="row"><span>سازمان</span><b id="organization">—</b></div>
+   <div class="row"><span>دامنه</span><b class="value-ltr" id="domain">—</b></div><div class="row"><span>شماره ASN</span><b class="value-ltr" id="asn">—</b></div>
+  </div></div>
+  <p class="note">موقعیت بر اساس پایگاه داده IP تخمین زده می‌شود و موقعیت GPS یا آدرس دقیق محل حضور شما نیست.</p>
+ </div>
+</details>
+
+<h2 class="group-title">حریم خصوصی و امنیت<small>بررسی وضعیت IP عمومی</small></h2>
+<details class="panel" open>
+ <summary><span class="picon">🛡️</span><span class="ptitle">Security & Privacy<span class="psub">VPN، Proxy، Tor و میزبانی دیتاسنتری</span></span></summary>
+ <div class="panel-body">
+  <div class="subgroup"><h3 class="subhead">IP Security Check</h3><div class="rows">
+   <div class="row"><span>VPN / Proxy</span><b id="proxy">بررسی نشده</b></div><div class="row"><span>Hosting / Datacenter</span><b id="hosting">بررسی نشده</b></div>
+   <div class="row"><span>Tor</span><b id="tor">بررسی نشده</b></div><div class="row"><span>نتیجه بررسی</span><b id="securityResult">در انتظار اطلاعات</b></div>
+  </div></div>
+  <p class="note">تشخیص VPN یا Proxy به داده سرویس شناسایی IP وابسته است و قطعی نیست. این بررسی به معنی اسکن امنیت گوشی یا برنامه‌های نصب‌شده نیست.</p>
+ </div>
+</details>
+
+<details class="panel">
+ <summary><span class="picon">🔄</span><span class="ptitle">IP Change Monitor<span class="psub">تاریخچه تغییر IP عمومی ذخیره‌شده روی همین دستگاه</span></span></summary>
+ <div class="panel-body">
+  <div class="rows">
+   <div class="row"><span>IP قبلی</span><b class="value-ltr" id="previousIp">—</b></div>
+   <div class="row"><span>آخرین تغییر</span><b id="changeTime">—</b></div>
+  </div>
+  <div class="history" id="ipHistory"><div class="empty">هنوز تغییری ثبت نشده است.</div></div>
+  <p class="note">آخرین IP در حافظه همین مرورگر ذخیره می‌شود. در زمان قطع اینترنت، IP ذخیره‌شده نمایش داده می‌شود؛ برای فهمیدن IP جدید باید پس از اتصال، یک درخواست بسیار کوچک اینترنتی ارسال شود.</p>
+ </div>
+</details>
+
+<details class="panel">
+ <summary><span class="picon">⚙️</span><span class="ptitle">تنظیمات بررسی خودکار<span class="psub">نحوه تشخیص تغییر اتصال و تازه‌سازی اطلاعات</span></span></summary>
+ <div class="panel-body">
+  <div class="rows">
+   <div class="row"><span>بررسی هنگام بازشدن صفحه</span><b class="ok">فعال</b></div>
+   <div class="row"><span>بررسی پس از وصل‌شدن اینترنت</span><b class="ok">فعال</b></div>
+   <div class="row"><span>بررسی هنگام تغییر شبکه</span><b class="ok">فعال، در صورت پشتیبانی مرورگر</b></div>
+   <div class="row"><span>بررسی دوره‌ای در پس‌زمینه</span><b>غیرفعال</b></div>
+  </div>
+  <p class="note">برای جلوگیری از مصرف اینترنت، بررسی دوره‌ای دائمی انجام نمی‌شود. اطلاعات IP هنگام ورود به صفحه، بازگشت به تب، وصل‌شدن اینترنت یا تغییر شبکه به‌روزرسانی می‌شود.</p>
+ </div>
+</details>
+
+<footer class="footer">IP INFO · اطلاعات IP و شبکه · ذخیره محلی آخرین IP</footer>
+</main>
+<div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-const targets=[
- ['Google','google.com','https://www.google.com/favicon.ico','🔎'],['Cloudflare','cloudflare.com','https://www.cloudflare.com/favicon.ico','☁️'],['GitHub','github.com','https://github.com/favicon.ico','🐙'],['YouTube','youtube.com','https://www.youtube.com/favicon.ico','▶️'],['Google DNS','dns.google','https://dns.google/favicon.ico','🌐'],['OpenAI','openai.com','https://openai.com/favicon.ico','✳️'],['Wikipedia','wikipedia.org','https://www.wikipedia.org/favicon.ico','📚'],['Microsoft','microsoft.com','https://www.microsoft.com/favicon.ico','🪟'],['Telegram','telegram.org','https://telegram.org/favicon.ico','✈️'],['X','x.com','https://x.com/favicon.ico','𝕏'],['Netflix','netflix.com','https://www.netflix.com/favicon.ico','🎬'],['Amazon','amazon.com','https://www.amazon.com/favicon.ico','📦'],['Apple','apple.com','https://www.apple.com/favicon.ico','🍎'],['Quad9','quad9.net','https://www.quad9.net/favicon.ico','🛡️'],['Fastly','fastly.com','https://www.fastly.com/favicon.ico','⚡'],['Reddit','reddit.com','https://www.redditstatic.com/desktop2x/img/favicon/favicon-32x32.png','👽']
-];
-let results=[];
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
-function setText(id,v){$(id).textContent=(v===undefined||v===null||v==='')?'--':v}
+const STORE={ip:'ipinfo_last_public_ip',history:'ipinfo_ip_history',theme:'ipinfo_theme',data:'ipinfo_last_data'};
+let currentIP=null,checking=false,lastNetworkKey='';
+function put(id,value){$(id).textContent=value===null||value===undefined||value===''?'—':String(value)}
+function notify(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function localGet(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch{return fallback}}
+function localSet(key,value){try{localStorage.setItem(key,value)}catch{}}
+function readJSON(key,fallback){try{return JSON.parse(localGet(key,JSON.stringify(fallback)))}catch{return fallback}}
+function formatDate(value){try{return new Date(value).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'})}catch{return '—'}}
+function applyTheme(theme){document.documentElement.dataset.theme=theme;$('themeBtn').textContent=theme==='dark'?'☀':'☾';$('themeBtn').title=theme==='dark'?'فعال‌کردن تم روشن':'فعال‌کردن تم تاریک';const meta=document.querySelector('meta[name="theme-color"]');meta.content=theme==='dark'?'#101522':'#f4f6fb';localSet(STORE.theme,theme)}
+function initTheme(){const saved=localGet(STORE.theme,'light');applyTheme(saved==='dark'?'dark':'light')}
+$('themeBtn').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 function connectionInfo(){
  const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
  const online=navigator.onLine;
- setText('connection',online?'Online':'Offline');setText('connectionDetail',online?'مرورگر به شبکه متصل است':'اتصال اینترنت شناسایی نشد');setText('onlineStatus',online?'Online':'Offline');
- const type=c?.type||'Unknown';const eff=c?.effectiveType||'Unknown';const down=c?.downlink;const rtt=c?.rtt;
- setText('netType',type==='Unknown'?eff.toUpperCase():type.toUpperCase());setText('netDetail','Effective: '+eff+(c?.type?' · '+c.type:''));setText('downEstimate',down?down.toFixed(1):'--');setText('rttEstimate',rtt?rtt+' ms':'--');
- setText('wifiDown',down?down.toFixed(1)+' Mbps':'Unavailable');setText('wifiType',eff.toUpperCase());setText('wifiRtt',rtt?rtt+' ms':'--');
- setText('cellType',/cellular/i.test(type)?type:'Not exposed');setText('cellDown',/cellular/i.test(type)&&down?down.toFixed(1)+' Mbps':'Unavailable');setText('dataSaver',c?.saveData?'ON':c?'OFF':'Unknown');
- setText('saveData',c?(c.saveData?'Yes':'No'):'Not supported');setText('effectiveType',eff);setText('maxDownlink',down?down+' Mbps':'Not exposed');
- $('netBar').style.width=down?Math.min(100,down*5)+'%':'0%';$('downBar').style.width=down?Math.min(100,down*5)+'%':'0%';$('rttBar').style.width=rtt?Math.max(4,100-Math.min(100,rtt/5))+'%':'0%';
+ const type=c?.type||'نامشخص',effective=c?.effectiveType||'نامشخص';
+ put('connState',online?'متصل':'بدون اینترنت');put('summaryOnline',online?'متصل':'آفلاین');
+ put('connType',type==='unknown'?'نامشخص':type);put('summaryNetwork',type==='unknown'?effective:type);
+ put('effectiveType',effective);put('saveData',c?(c.saveData?'روشن':'خاموش'):'پشتیبانی نمی‌شود');
+ put('downlink',c?.downlink?c.downlink+' Mbps':'در دسترس نیست');put('rtt',c?.rtt?c.rtt+' ms':'در دسترس نیست');
+ put('cellular',type==='cellular'?(effective==='4g'?'شبکه موبایل · 4G': 'شبکه موبایل · '+effective):'قابل تشخیص نیست');
+ const status=$('connectionStatus');status.classList.toggle('offline',!online);status.innerHTML='<i class="led"></i><span>'+(online?'متصل':'آفلاین')+'</span>';
+ $('publicIp').classList.toggle('muted',!online&&!currentIP);
+ lastNetworkKey=[type,effective,online].join('|');
 }
-function browser(){let ua=navigator.userAgent;let b=/Edg\//.test(ua)?'Edge':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'Browser';setText('browserName',b)}
-async function loadIP(){
+function browserName(){const ua=navigator.userAgent;return /Edg\//.test(ua)?'Microsoft Edge':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'مرورگر دیگر'}
+function renderHistory(){
+ const list=readJSON(STORE.history,[]);const root=$('ipHistory');
+ if(!list.length){root.innerHTML='<div class="empty">هنوز تغییری ثبت نشده است.</div>';return}
+ root.innerHTML=list.slice(0,6).map(item=>'<div class="history-item"><b>'+escapeHTML(item.ip)+'</b><span>'+escapeHTML(formatDate(item.at))+'</span></div>').join('');
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showCached(){
+ const cached=readJSON(STORE.data,null);const ip=localGet(STORE.ip,'');
+ if(ip){currentIP=ip;put('publicIp',ip);put('previousIp',ip);put('lastChecked','آخرین IP ذخیره‌شده');put('ipProvider','اطلاعات ذخیره‌شده روی دستگاه');}
+ if(cached)renderIPData(cached);
+ renderHistory();
+}
+function renderIPData(d){
+ put('country',d.country);put('countryCode',d.country_code);put('region',d.region);put('city',d.city);put('continent',d.continent);put('postal',d.postal);put('coordinates',d.latitude!=null&&d.longitude!=null?d.latitude+', '+d.longitude:'—');put('timezone',d.timezone?.id);put('isp',d.connection?.isp);put('organization',d.connection?.org);put('domain',d.connection?.domain);put('asn',d.connection?.asn?'AS'+d.connection.asn:null);
+ const loc=[d.city,d.region,d.country].filter(Boolean).join('، ');put('summaryLocation',loc||'نامشخص');put('ipProvider','IP data: ipwho.is');
+ const sec=d.security||{};const checks=[['proxy','proxy'],['hosting','hosting'],['tor','tor']];
+ let detected=0,known=0;
+ for(const [id,key] of checks){const val=sec[key];if(val===true)detected++;if(val===true||val===false)known++;put(id,val===true?'شناسایی شد':val===false?'شناسایی نشد':'نامشخص')}
+ put('securityResult',known===0?'اطلاعات موجود نیست':detected?'موارد مشکوک شناسایی شد':'موردی شناسایی نشد');
+}
+async function checkIP(reason='manual'){
+ if(checking)return;
+ if(!navigator.onLine){connectionInfo();if(!currentIP)put('publicIp','بدون اینترنت');put('lastChecked','آفلاین · نمایش آخرین IP ذخیره‌شده');return}
+ checking=true;$('refreshBtn').disabled=true;$('refreshBtn').textContent='در حال بررسی…';
  try{
-  const res=await fetch('https://ipwho.is/',{cache:'no-store'});if(!res.ok)throw Error('IP service unavailable');const d=await res.json();if(!d.success)throw Error(d.message||'IP lookup failed');
-  setText('publicIp',d.ip);$('copyIp').dataset.ip=d.ip;
-  setText('location',[d.city,d.region,d.country].filter(Boolean).join(', '));setText('region',d.continent+' · '+(d.country_code||''));setText('coords',d.latitude+', '+d.longitude);
-  setText('isp',d.connection?.isp||'--');setText('org',d.connection?.org||d.connection?.domain||'--');setText('asn',d.connection?.asn?'AS'+d.connection.asn:'--');setText('timezone',d.timezone?.id||'--');setText('postal',d.postal||'--');
-  const s=d.security||{};const checks=[['VPN / Proxy',s.proxy],['Hosting / Datacenter',s.hosting],['Tor',s.tor]];
-  $('securityList').innerHTML=checks.map(([n,v])=>'<div><span>'+n+'</span><b class="'+(v===true?'unknown':v===false?'ok':'unknown')+'">'+(v===true?'Detected':v===false?'Not detected':'Unknown')+'</b></div>').join('');
-  const flags=checks.filter(x=>x[1]===true).length;setText('securityScore',String(Math.max(0,100-flags*30)));$('ring').style.background='conic-gradient(var(--lime) '+Math.max(0,100-flags*30)+'%,#ffffff15 0)';
- }catch(e){setText('publicIp','Unavailable');setText('location','IP lookup failed');toast('دریافت اطلاعات IP ناموفق بود')}
+  const response=await fetch('https://ipwho.is/',{cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw Error('IP service unavailable');
+  const data=await response.json();if(!data.success||!data.ip)throw Error(data.message||'IP lookup failed');
+  const old=localGet(STORE.ip,'');const next=data.ip;
+  currentIP=next;put('publicIp',next);put('lastChecked','آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR'));put('previousIp',old||'اولین بررسی');
+  if(old&&old!==next){
+   const history=readJSON(STORE.history,[]);history.unshift({ip:old,at:Date.now()});localSet(STORE.history,JSON.stringify(history.slice(0,10)));
+   $('ipChanged').textContent='تغییر IP شناسایی شد: '+old+'  ←  '+next;$('ipChanged').classList.add('show');put('changeTime',formatDate(Date.now()));notify('آدرس IP عمومی تغییر کرد');
+  }else if(!old){$('ipChanged').classList.remove('show');put('changeTime','اولین ثبت IP')}
+  else{$('ipChanged').classList.remove('show');put('changeTime','بدون تغییر')}
+  localSet(STORE.ip,next);localSet(STORE.data,JSON.stringify(data));renderIPData(data);renderHistory();
+ }catch(error){
+  if(!currentIP)put('publicIp','دریافت IP ناموفق بود');
+  put('lastChecked',currentIP?'خطا در بررسی · آخرین IP ذخیره‌شده':'اتصال به سرویس IP ممکن نیست');
+ }finally{$('refreshBtn').disabled=false;$('refreshBtn').textContent='↻ بررسی IP';checking=false}
 }
-function renderSites(filter=''){
- const arr=targets.filter(t=>(t[0]+' '+t[1]).toLowerCase().includes(filter.toLowerCase()));
- $('siteList').innerHTML=arr.map(t=>{const r=results.find(x=>x.host===t[1]);return '<div class="site"><img src="'+t[2]+'" alt="" onerror="this.style.display=\'none\'"><div class="sinfo"><b>'+t[0]+'</b><small>'+t[1]+'</small></div><span class="lat">'+(r?r.ms+' ms':'--')+'</span><i class="site-state '+(r&&!r.ok?'bad':'')+'"></i></div>'}).join('');
- $('monitorCount').textContent=targets.length+' TARGETS';
-}
-function pingTarget(t){return new Promise(resolve=>{const img=new Image();const start=performance.now();let done=false;const finish=ok=>{if(done)return;done=true;resolve({host:t[1],ms:Math.round(performance.now()-start),ok})};img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=t[2]+'?ipinfo='+Date.now()+Math.random();setTimeout(()=>finish(false),6500)})}
-async function runPings(){
- $('runPings').disabled=true;$('runPings').textContent='در حال تست…';results=[];renderSites($('siteSearch').value);
- results=await Promise.all(targets.map(pingTarget));renderSites($('siteSearch').value);
- const ok=results.filter(x=>x.ok),sorted=ok.map(x=>x.ms).sort((a,b)=>a-b),avg=sorted.length?Math.round(sorted.reduce((a,b)=>a+b,0)/sorted.length):null;
- setText('avgPing',avg===null?'-- ms':avg+' ms');setText('fastPing',ok.length?Math.min(...sorted)+' ms':'--');setText('slowPing',ok.length?Math.max(...sorted)+' ms':'--');setText('reachable',ok.length+' / '+targets.length);
- setText('heroPing',avg===null?'--':avg);setText('pingState',avg===null?'پاسخی دریافت نشد':'میانگین زمان پاسخ '+avg+' میلی‌ثانیه');
- $('runPings').disabled=false;$('runPings').textContent='تست مجدد همه';
-}
-async function speedTest(){
- const btn=$('speedTest');btn.disabled=true;setText('speedStatus','در حال دانلود…');$('speedProgress').style.width='10%';setText('speedDown','…');setText('speedUp','…');
- try{
-  const bytes=8*1024*1024,start=performance.now();const r=await fetch('https://speed.cloudflare.com/__down?bytes='+bytes+'&cache='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Download test failed');const data=await r.arrayBuffer();const sec=(performance.now()-start)/1000;const down=(data.byteLength*8/sec/1e6);setText('speedDown',down.toFixed(2));$('speedProgress').style.width='55%';
-  setText('speedStatus','در حال آپلود…');const payload=new Uint8Array(2*1024*1024);const upStart=performance.now();const up=await fetch('https://speed.cloudflare.com/__up',{method:'POST',body:payload,cache:'no-store'});if(!up.ok)throw Error('Upload test blocked');const upSec=(performance.now()-upStart)/1000;setText('speedUp',(payload.length*8/upSec/1e6).toFixed(2));$('speedProgress').style.width='100%';setText('speedStatus','تست با موفقیت انجام شد');
- }catch(e){setText('speedStatus','تست توسط شبکه یا مرورگر مسدود شد');toast('تست سرعت کامل نشد')}
- finally{btn.disabled=false}
-}
-$('copyIp').onclick=()=>{const ip=$('copyIp').dataset.ip;if(ip)navigator.clipboard?.writeText(ip).then(()=>toast('IP کپی شد')).catch(()=>toast('کپی در دسترس نیست'))};
-$('refresh').onclick=refreshAll;$('runPings').onclick=runPings;$('speedTest').onclick=speedTest;$('siteSearch').oninput=e=>renderSites(e.target.value);
-function refreshAll(){connectionInfo();browser();loadIP();runPings();setText('updatedAt','Updated '+new Date().toLocaleTimeString())}
-if(navigator.connection)navigator.connection.addEventListener?.('change',connectionInfo);
-window.addEventListener('online',connectionInfo);window.addEventListener('offline',connectionInfo);
-renderSites();refreshAll();
+$('copyIp').addEventListener('click',async()=>{const ip=currentIP||localGet(STORE.ip,'');if(!ip)return notify('IP برای کپی موجود نیست');try{await navigator.clipboard.writeText(ip);notify('IP کپی شد')}catch{notify('امکان کپی وجود ندارد')}});
+$('refreshBtn').addEventListener('click',()=>checkIP('manual'));
+window.addEventListener('online',()=>{connectionInfo();checkIP('online')});
+window.addEventListener('offline',connectionInfo);
+window.addEventListener('focus',()=>{connectionInfo();checkIP('focus')});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){connectionInfo();checkIP('visible')}});
+const net=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+net?.addEventListener?.('change',()=>{connectionInfo();checkIP('network-change')});
+initTheme();showCached();connectionInfo();put('browser',browserName());checkIP('startup');
 </script>
-</body></html>
+</body>
+</html>
