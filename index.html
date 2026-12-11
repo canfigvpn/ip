@@ -108,7 +108,7 @@ function renderSites(filter=''){
  $('siteList').innerHTML=arr.map(t=>{const r=results.find(x=>x.host===t[1]);return '<div class="site"><img src="'+t[2]+'" alt="" onerror="this.style.display=\'none\'"><div class="sinfo"><b>'+t[0]+'</b><small>'+t[1]+'</small></div><span class="lat">'+(r?r.ms+' ms':'--')+'</span><i class="site-state '+(r&&!r.ok?'bad':'')+'"></i></div>'}).join('');
  $('monitorCount').textContent=targets.length+' TARGETS';
 }
-function pingTarget(t){return new Promise(resolve=>{const img=new Image();const start=performance.now();let done=false;const finish=ok=>{if(done)return;done=true;resolve({host:t[1],ms:Math.round(performance.now()-start),ok})};img.onload=()=>finish(true);img.onerror=()=>finish(true);img.src=t[2]+'?ipinfo='+Date.now()+Math.random();setTimeout(()=>finish(false),6500)})}
+function pingTarget(t){return new Promise(resolve=>{const img=new Image();const start=performance.now();let done=false;const finish=ok=>{if(done)return;done=true;resolve({host:t[1],ms:Math.round(performance.now()-start),ok})};img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=t[2]+'?ipinfo='+Date.now()+Math.random();setTimeout(()=>finish(false),6500)})}
 async function runPings(){
  $('runPings').disabled=true;$('runPings').textContent='در حال تست…';results=[];renderSites($('siteSearch').value);
  results=await Promise.all(targets.map(pingTarget));renderSites($('siteSearch').value);
