@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="#172338">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/widget_flag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌐" android:textSize="24sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="8dp" android:text="IP INFO" android:textColor="#9DBBEA" android:textStyle="bold" android:textSize="12sp" />
+        <ImageButton android:id="@+id/widget_refresh" android:layout_width="36dp" android:layout_height="36dp" android:background="@android:color/transparent" android:contentDescription="تازه‌سازی" android:src="@android:drawable/ic_popup_sync" android:tint="#FFFFFF" />
+    </LinearLayout>
+    <TextView android:id="@+id/widget_ip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="برای دریافت IP لمس کنید" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:singleLine="true" android:ellipsize="middle" />
+    <TextView android:id="@+id/widget_country" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="اطلاعات کشور" android:textColor="#AAB8CC" android:textSize="11sp" />
+</LinearLayout>
