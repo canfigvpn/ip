@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:allowBackup="false" android:label="IP INFO Widget" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <receiver android:name=".IpWidgetProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="ir.ef3.ipinfo.REFRESH" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ip_widget_info" />
+        </receiver>
+    </application>
+</manifest>
