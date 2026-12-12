@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "IP INFO — Network Intelligence",
+  "short_name": "IP INFO",
+  "description": "Public IP, country, network diagnostics and speed tests",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
